@@ -1,0 +1,116 @@
+{
+  "$comment": "PATCH /v1.0/users/{userId}/onlineMeetings/{meetingId}, 200 with the updated onlineMeeting -- Microsoft Learn's onlinemeeting-update, read 2027-01-01. Only the properties sent change. Two rules Graph enforces and this connector cannot see into the record to check: changing the time needs BOTH startDateTime and endDateTime, and changing attendees needs the WHOLE attendee list -- a partial list removes everyone left out. The organizer cannot change. Application permission OnlineMeetings.ReadWrite.All, under the tenant's application access policy.",
+  "operation": "meeting_update",
+  "kind": "meeting_update",
+  "title": "Update meeting",
+  "description": "Change a Teams meeting's subject, time or settings.",
+  "summary": "update a Teams meeting",
+  "icon": "🎥",
+  "docs": "https://learn.microsoft.com/en-us/graph/api/onlinemeeting-update?view=graph-rest-1.0",
+  "sideEffects": "idempotent",
+  "$sideEffectsComment": "A PATCH writes the same values on a retry; the meeting ends in the same state.",
+  "request": {
+    "method": "PATCH",
+    "path": "/v1.0/users/{userId}/onlineMeetings/{meetingId}",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "userId",
+      "label": "User ID",
+      "required": true,
+      "description": "The meeting organizer's Microsoft Entra object id.",
+      "send": {
+        "in": "path",
+        "as": "userId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "meetingId",
+      "label": "Meeting ID",
+      "required": true,
+      "description": "The onlineMeeting id -- meeting_get's or meeting_find's data.id.",
+      "send": {
+        "in": "path",
+        "as": "meetingId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "json",
+      "key": "changes",
+      "label": "Changes",
+      "required": true,
+      "description": "The properties to change, as one JSON object -- e.g. {\"subject\": \"Q1 review\", \"recordAutomatically\": true}. Send startDateTime AND endDateTime together, and a whole participants.attendees list or none.",
+      "send": {
+        "as": "changes",
+        "value": "json",
+        "spread": true
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "data.id",
+      "type": "string",
+      "description": "The meeting's id."
+    },
+    {
+      "path": "data.joinWebUrl",
+      "type": "string",
+      "description": "The join link."
+    },
+    {
+      "path": "data.subject",
+      "type": "string",
+      "description": "The meeting's subject."
+    },
+    {
+      "path": "data.startDateTime",
+      "type": "string",
+      "description": "ISO 8601."
+    },
+    {
+      "path": "data.endDateTime",
+      "type": "string",
+      "description": "ISO 8601."
+    },
+    {
+      "path": "data.allowTranscription",
+      "type": "boolean",
+      "description": "Whether the meeting may be transcribed."
+    },
+    {
+      "path": "data.recordAutomatically",
+      "type": "boolean",
+      "description": "Whether recording starts by itself."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [
+      "changes"
+    ],
+    "reads": [
+      "id",
+      "joinWebUrl",
+      "subject",
+      "startDateTime",
+      "endDateTime",
+      "allowRecording",
+      "allowTranscription",
+      "recordAutomatically",
+      "participants"
+    ]
+  }
+}

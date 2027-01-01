@@ -1,0 +1,40 @@
+{
+  "$comment": "One transcript's metadata, the ids echoed from config.",
+  "operation": "transcript_get",
+  "response": {
+    "id": {
+      "$config": "transcriptId",
+      "as": "string",
+      "fallback": {
+        "$fake": "id",
+        "prefix": "transcript"
+      }
+    },
+    "meetingId": {
+      "$config": "meetingId",
+      "as": "string",
+      "fallback": {
+        "$fake": "id",
+        "prefix": "MSo"
+      }
+    },
+    "callId": {
+      "$fake": "uuid"
+    },
+    "createdDateTime": "2026-09-22T14:30:05.0000000Z",
+    "endDateTime": "2026-09-22T14:30:10.0000000Z",
+    "contentCorrelationId": {
+      "$fake": "uuid"
+    },
+    "transcriptContentUrl": "https://graph.microsoft.com/v1.0/users/u/onlineMeetings/m/transcripts/t/content",
+    "meetingOrganizer": {
+      "user": {
+        "id": {
+          "$fake": "id",
+          "prefix": "u"
+        },
+        "displayName": "Ada Lovelace"
+      }
+    }
+  }
+}

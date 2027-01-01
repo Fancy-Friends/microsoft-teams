@@ -4,8 +4,24 @@ declare(strict_types=1);
 
 namespace ParticleAcademy\MicrosoftTeams\Laravel;
 
+use ParticleAcademy\MicrosoftTeams\Actions\AiInsightGet;
+use ParticleAcademy\MicrosoftTeams\Actions\AiInsightList;
+use ParticleAcademy\MicrosoftTeams\Actions\AttendanceRecordList;
+use ParticleAcademy\MicrosoftTeams\Actions\AttendanceReportList;
+use ParticleAcademy\MicrosoftTeams\Actions\MeetingCreateOrGet;
 use ParticleAcademy\MicrosoftTeams\Actions\MeetingCreate;
+use ParticleAcademy\MicrosoftTeams\Actions\MeetingDelete;
+use ParticleAcademy\MicrosoftTeams\Actions\MeetingFind;
 use ParticleAcademy\MicrosoftTeams\Actions\MeetingGet;
+use ParticleAcademy\MicrosoftTeams\Actions\MeetingUpdate;
+use ParticleAcademy\MicrosoftTeams\Actions\RecordingAllList;
+use ParticleAcademy\MicrosoftTeams\Actions\RecordingGet;
+use ParticleAcademy\MicrosoftTeams\Actions\RecordingList;
+use ParticleAcademy\MicrosoftTeams\Actions\SubscriptionCreate;
+use ParticleAcademy\MicrosoftTeams\Actions\SubscriptionDelete;
+use ParticleAcademy\MicrosoftTeams\Actions\SubscriptionRenew;
+use ParticleAcademy\MicrosoftTeams\Actions\TranscriptAllList;
+use ParticleAcademy\MicrosoftTeams\Actions\TranscriptGet;
 use ParticleAcademy\MicrosoftTeams\Actions\TranscriptList;
 use ParticleAcademy\MicrosoftTeams\MicrosoftTeams;
 use InvalidArgumentException;
@@ -50,11 +66,147 @@ class MicrosoftTeamsClient
         );
 
         return match ($operation) {
+            AiInsightGet::OPERATION => $this->aiInsightGet($config, $input, $idempotencyKey, $credentials, $transport),
+            AiInsightList::OPERATION => $this->aiInsightList($config, $input, $idempotencyKey, $credentials, $transport),
+            AttendanceRecordList::OPERATION => $this->attendanceRecordList($config, $input, $idempotencyKey, $credentials, $transport),
+            AttendanceReportList::OPERATION => $this->attendanceReportList($config, $input, $idempotencyKey, $credentials, $transport),
+            MeetingCreateOrGet::OPERATION => $this->meetingCreateOrGet($config, $input, $idempotencyKey, $credentials, $transport),
             MeetingCreate::OPERATION => $this->meetingCreate($config, $input, $idempotencyKey, $credentials, $transport),
+            MeetingDelete::OPERATION => $this->meetingDelete($config, $input, $idempotencyKey, $credentials, $transport),
+            MeetingFind::OPERATION => $this->meetingFind($config, $input, $idempotencyKey, $credentials, $transport),
             MeetingGet::OPERATION => $this->meetingGet($config, $input, $idempotencyKey, $credentials, $transport),
+            MeetingUpdate::OPERATION => $this->meetingUpdate($config, $input, $idempotencyKey, $credentials, $transport),
+            RecordingAllList::OPERATION => $this->recordingAllList($config, $input, $idempotencyKey, $credentials, $transport),
+            RecordingGet::OPERATION => $this->recordingGet($config, $input, $idempotencyKey, $credentials, $transport),
+            RecordingList::OPERATION => $this->recordingList($config, $input, $idempotencyKey, $credentials, $transport),
+            SubscriptionCreate::OPERATION => $this->subscriptionCreate($config, $input, $idempotencyKey, $credentials, $transport),
+            SubscriptionDelete::OPERATION => $this->subscriptionDelete($config, $input, $idempotencyKey, $credentials, $transport),
+            SubscriptionRenew::OPERATION => $this->subscriptionRenew($config, $input, $idempotencyKey, $credentials, $transport),
+            TranscriptAllList::OPERATION => $this->transcriptAllList($config, $input, $idempotencyKey, $credentials, $transport),
+            TranscriptGet::OPERATION => $this->transcriptGet($config, $input, $idempotencyKey, $credentials, $transport),
             TranscriptList::OPERATION => $this->transcriptList($config, $input, $idempotencyKey, $credentials, $transport),
             default => throw new InvalidArgumentException('microsoft_teams: '.$operation.' is not an action of this connector.'),
         };
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function aiInsightGet(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            AiInsightGet::OPERATION,
+            $config,
+            [
+                'method' => AiInsightGet::METHOD,
+                'path' => AiInsightGet::path($config),
+                'query' => AiInsightGet::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function aiInsightList(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            AiInsightList::OPERATION,
+            $config,
+            [
+                'method' => AiInsightList::METHOD,
+                'path' => AiInsightList::path($config),
+                'query' => AiInsightList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function attendanceRecordList(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            AttendanceRecordList::OPERATION,
+            $config,
+            [
+                'method' => AttendanceRecordList::METHOD,
+                'path' => AttendanceRecordList::path($config),
+                'query' => AttendanceRecordList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function attendanceReportList(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            AttendanceReportList::OPERATION,
+            $config,
+            [
+                'method' => AttendanceReportList::METHOD,
+                'path' => AttendanceReportList::path($config),
+                'query' => AttendanceReportList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function meetingCreateOrGet(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            MeetingCreateOrGet::OPERATION,
+            $config,
+            [
+                'method' => MeetingCreateOrGet::METHOD,
+                'path' => MeetingCreateOrGet::path($config),
+                'json' => MeetingCreateOrGet::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
     }
 
     /**
@@ -85,6 +237,54 @@ class MicrosoftTeamsClient
      * @param  array<string,mixed>  $config
      * @param  array<string,string>  $credentials
      */
+    private function meetingDelete(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            MeetingDelete::OPERATION,
+            $config,
+            [
+                'method' => MeetingDelete::METHOD,
+                'path' => MeetingDelete::path($config),
+                'query' => MeetingDelete::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function meetingFind(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            MeetingFind::OPERATION,
+            $config,
+            [
+                'method' => MeetingFind::METHOD,
+                'path' => MeetingFind::path($config),
+                'query' => MeetingFind::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
     private function meetingGet(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
     {
         unset($idempotencyKey);
@@ -96,6 +296,222 @@ class MicrosoftTeamsClient
                 'method' => MeetingGet::METHOD,
                 'path' => MeetingGet::path($config),
                 'query' => MeetingGet::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function meetingUpdate(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            MeetingUpdate::OPERATION,
+            $config,
+            [
+                'method' => MeetingUpdate::METHOD,
+                'path' => MeetingUpdate::path($config),
+                'json' => MeetingUpdate::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function recordingAllList(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            RecordingAllList::OPERATION,
+            $config,
+            [
+                'method' => RecordingAllList::METHOD,
+                'path' => RecordingAllList::path($config),
+                'query' => RecordingAllList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function recordingGet(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            RecordingGet::OPERATION,
+            $config,
+            [
+                'method' => RecordingGet::METHOD,
+                'path' => RecordingGet::path($config),
+                'query' => RecordingGet::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function recordingList(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            RecordingList::OPERATION,
+            $config,
+            [
+                'method' => RecordingList::METHOD,
+                'path' => RecordingList::path($config),
+                'query' => RecordingList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function subscriptionCreate(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            SubscriptionCreate::OPERATION,
+            $config,
+            [
+                'method' => SubscriptionCreate::METHOD,
+                'path' => SubscriptionCreate::PATH,
+                'json' => SubscriptionCreate::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function subscriptionDelete(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            SubscriptionDelete::OPERATION,
+            $config,
+            [
+                'method' => SubscriptionDelete::METHOD,
+                'path' => SubscriptionDelete::path($config),
+                'query' => SubscriptionDelete::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function subscriptionRenew(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            SubscriptionRenew::OPERATION,
+            $config,
+            [
+                'method' => SubscriptionRenew::METHOD,
+                'path' => SubscriptionRenew::path($config),
+                'json' => SubscriptionRenew::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function transcriptAllList(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            TranscriptAllList::OPERATION,
+            $config,
+            [
+                'method' => TranscriptAllList::METHOD,
+                'path' => TranscriptAllList::path($config),
+                'query' => TranscriptAllList::body($config),
+            ],
+            $input,
+            credentials: $credentials === [] ? null : $credentials,
+            transport: $transport,
+        );
+
+        return $result;
+    }
+
+    /**
+     * @param  array<string,mixed>  $config
+     * @param  array<string,string>  $credentials
+     */
+    private function transcriptGet(array $config, mixed $input, ?string $idempotencyKey, array $credentials, ?Transport $transport): ConnectorResult
+    {
+        unset($idempotencyKey);
+        $result = ($this->client ?? new ConnectorClient)->call(
+            MicrosoftTeams::descriptor(),
+            TranscriptGet::OPERATION,
+            $config,
+            [
+                'method' => TranscriptGet::METHOD,
+                'path' => TranscriptGet::path($config),
+                'query' => TranscriptGet::body($config),
             ],
             $input,
             credentials: $credentials === [] ? null : $credentials,

@@ -1,0 +1,36 @@
+{
+  "$comment": "A one-item batch. clientState is a fixed placeholder: the host verifies BEFORE injecting, and a fake carrying a real secret would teach that the field is readable downstream.",
+  "operation": "transcript_created",
+  "values": {
+    "subscriptionId": {
+      "$fake": "uuid"
+    },
+    "id": {
+      "$fake": "id",
+      "prefix": "transcript"
+    }
+  },
+  "response": {
+    "value": [
+      {
+        "subscriptionId": {
+          "$ref": "subscriptionId"
+        },
+        "subscriptionExpirationDateTime": "2026-09-25T14:23:45.9356913Z",
+        "changeType": "created",
+        "resource": "users('ada-user-id')/onlineMeetings('MSoMeeting')/transcripts('transcript-id')",
+        "tenantId": {
+          "$fake": "uuid"
+        },
+        "clientState": "verified-before-injection",
+        "resourceData": {
+          "@odata.type": "#Microsoft.Graph.callTranscript",
+          "@odata.id": "users('ada-user-id')/onlineMeetings('MSoMeeting')/transcripts('transcript-id')",
+          "id": {
+            "$ref": "id"
+          }
+        }
+      }
+    ]
+  }
+}

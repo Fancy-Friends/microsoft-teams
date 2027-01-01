@@ -1,0 +1,68 @@
+{
+  "$comment": "PATCH /v1.0/subscriptions/{id} with expirationDateTime -- the Graph subscription-update reference, read 2027-01-01. The action both triggers' `renew` names. A 404 means the subscription is gone: create a new one, and catch up with transcript_all_list or recording_all_list, because notifications in the gap are lost.",
+  "operation": "subscription_renew",
+  "kind": "subscription_renew",
+  "title": "Teams subscription renewal",
+  "description": "Extend a transcript or recording subscription before it expires. The host's subscription machinery calls this.",
+  "summary": "renew a subscription",
+  "docs": "https://learn.microsoft.com/en-us/graph/api/subscription-update?view=graph-rest-1.0",
+  "sideEffects": "idempotent",
+  "$sideEffectsComment": "Setting the same expiry twice leaves the subscription in the same state.",
+  "request": {
+    "method": "PATCH",
+    "path": "/v1.0/subscriptions/{id}",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "id",
+      "label": "Subscription ID",
+      "required": true,
+      "description": "The id subscription_create answered with.",
+      "send": {
+        "in": "path",
+        "as": "id",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "expirationDateTime",
+      "label": "Expires at",
+      "required": true,
+      "description": "The new expiry, ISO 8601 UTC, at most 4320 minutes away.",
+      "send": {
+        "as": "expirationDateTime",
+        "value": "string"
+      }
+    }
+  ],
+  "outputShape": [
+    {
+      "path": "data.id",
+      "type": "string",
+      "description": "The subscription id."
+    },
+    {
+      "path": "data.expirationDateTime",
+      "type": "string",
+      "description": "The new expiry. The trigger's lease is rebuilt from this."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [
+      "id",
+      "expirationDateTime"
+    ],
+    "reads": [
+      "id",
+      "expirationDateTime"
+    ]
+  }
+}

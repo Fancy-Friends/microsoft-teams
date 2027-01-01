@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ParticleAcademy\MicrosoftTeams\Laravel;
 
+use ParticleAcademy\MicrosoftTeams\Laravel\Http\RecordingCreatedWebhook;
+use ParticleAcademy\MicrosoftTeams\Laravel\Http\TranscriptCreatedWebhook;
 use Illuminate\Routing\Router;
 use Illuminate\Support\ServiceProvider;
 
@@ -32,5 +34,17 @@ final class MicrosoftTeamsServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__.'/../../config/microsoft-teams.php' => $this->app->configPath('connectors/microsoft-teams.php'),
         ], 'microsoft-teams-config');
+
+        // One route macro per verifiable trigger: the route verifies BEFORE the app
+        // sees a delivery. Route::<macro>('/your/path') in routes/web.php or api.php.
+        $router = $this->app->make(Router::class);
+        $router->macro('microsoftTeamsRecordingCreated', function (string $uri) {
+            /** @var Router $this */
+            return $this->post($uri, RecordingCreatedWebhook::class);
+        });
+        $router->macro('microsoftTeamsTranscriptCreated', function (string $uri) {
+            /** @var Router $this */
+            return $this->post($uri, TranscriptCreatedWebhook::class);
+        });
     }
 }

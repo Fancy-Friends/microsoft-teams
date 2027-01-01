@@ -1,0 +1,80 @@
+{
+  "$comment": "A Graph change notification for a new recording -- 'Get change notifications for transcripts and recordings', read 2027-01-01. Graph POSTs {value: [...]}, a batch, where each item carries subscriptionId, changeType created, clientState, tenantId, resource and resourceData {id, @odata.type, @odata.id}. Resource data is not requested, so the item NAMES the recording and recording_get reads it -- resource is users('{userId}')/onlineMeetings('{meetingId}')/recordings('{id}'). Latency is usually under ten seconds and at most 240 minutes. The endpoint answers 2xx within 3 seconds; lifecycle events (subscriptionRemoved, missed, reauthorizationRequired) arrive at the lifecycle URL.",
+  "operation": "recording_created",
+  "kind": "recording_created_trigger",
+  "title": "Teams recording ready",
+  "description": "Start a run when a Teams meeting's recording is ready.",
+  "summary": "a new recording",
+  "icon": "📼",
+  "docs": "https://learn.microsoft.com/en-us/graph/teams-changenotifications-callrecording-and-calltranscript",
+  "sideEffects": "none",
+  "delivery": "subscription",
+  "subscriptionTtl": 259200,
+  "$subscriptionTtlComment": "4320 minutes -- Graph's maximum for callTranscript and callRecording subscriptions.",
+  "setup": "The host calls subscription_create with resource communications/onlineMeetings/getAllRecordings (or the per-user form), its own URL for this trigger as both notification and lifecycle URL, an expiry of now plus this lifetime, and the connection's clientState. It answers Graph's validationToken challenge as plain text within 10 seconds, or the subscription is refused. It stores the id and expirationDateTime, and 3600 seconds before expiry calls subscription_renew; a 404 means it is gone, so it creates again and catches up with recording_all_list from the last recording it handled. Subscribe BEFORE meetings run: Graph only notifies for a transcript whose transcription started after the subscription existed. Every delivery is a batch: compare each item's clientState with the connection's, answer 202, then call recording_get with the user, meeting and recording ids from the item's resource.",
+  "subscription": {
+    "create": "subscription_create",
+    "renew": "subscription_renew",
+    "stop": "subscription_delete",
+    "expiresAtFrom": "expirationDateTime",
+    "expiresAtUnit": "rfc3339",
+    "renewBeforeSeconds": 3600
+  },
+  "verification": {
+    "scheme": "shared-token",
+    "in": "body",
+    "path": "value[].clientState",
+    "secretCredential": "clientState",
+    "handshake": {
+      "kind": "echo-query",
+      "param": "validationToken",
+      "$comment": "Graph POSTs ?validationToken=... to the notification URL and expects it back as text/plain within 10 seconds, or the subscription is not created."
+    },
+    "$comment": "Graph does not sign notifications; the clientState echoed in every item is what authenticates the batch, and one wrong item refuses it."
+  },
+  "config": [],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "value",
+      "type": "array",
+      "description": "The notifications in this delivery -- a batch."
+    },
+    {
+      "path": "value[].subscriptionId",
+      "type": "string",
+      "description": "Which subscription this item belongs to."
+    },
+    {
+      "path": "value[].changeType",
+      "type": "string",
+      "description": "created."
+    },
+    {
+      "path": "value[].resource",
+      "type": "string",
+      "description": "The recording's path: users('{userId}')/onlineMeetings('{meetingId}')/recordings('{id}')."
+    },
+    {
+      "path": "value[].resourceData.id",
+      "type": "string",
+      "description": "The recording id. recording_get reads the rest."
+    },
+    {
+      "path": "value[].tenantId",
+      "type": "string",
+      "description": "The tenant it happened in."
+    },
+    {
+      "path": "value[].lifecycleEvent",
+      "type": "string",
+      "description": "Only on a LIFECYCLE notification: subscriptionRemoved, missed or reauthorizationRequired."
+    }
+  ],
+  "contract": {
+    "sends": [],
+    "reads": []
+  }
+}

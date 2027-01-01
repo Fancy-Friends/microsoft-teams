@@ -27,5 +27,7 @@ return [
         'accessToken' => env('MICROSOFT_TEAMS_ACCESS_TOKEN', env('MICROSOFT_TEAMS_ACCESSTOKEN')),
         // Refresh token (per connected account, secret).
         'refreshToken' => env('MICROSOFT_TEAMS_REFRESH_TOKEN', env('MICROSOFT_TEAMS_REFRESHTOKEN')),
+        // Client state (per connected account, secret).
+        'clientState' => env('MICROSOFT_TEAMS_CLIENT_STATE', env('MICROSOFT_TEAMS_CLIENTSTATE')),
     ],
 ];

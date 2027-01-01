@@ -1,0 +1,35 @@
+{
+  "$comment": "The same subscription with the new expiry, the id echoed from config.",
+  "operation": "subscription_renew",
+  "values": {
+    "id": {
+      "$config": "id",
+      "as": "string",
+      "fallback": {
+        "$fake": "uuid"
+      }
+    },
+    "expirationDateTime": {
+      "$config": "expirationDateTime",
+      "as": "string",
+      "default": "2026-09-28T14:23:45.9356913Z"
+    }
+  },
+  "response": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#subscriptions/$entity",
+    "id": {
+      "$ref": "id"
+    },
+    "resource": "communications/onlineMeetings/getAllTranscripts",
+    "applicationId": {
+      "$fake": "uuid"
+    },
+    "changeType": "created",
+    "notificationUrl": "https://host.example.test/hooks/microsoft-teams",
+    "expirationDateTime": {
+      "$ref": "expirationDateTime"
+    },
+    "latestSupportedTlsVersion": "v1_2",
+    "notificationContentType": "application/json"
+  }
+}

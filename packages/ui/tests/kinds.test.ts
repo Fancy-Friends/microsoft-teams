@@ -33,8 +33,31 @@ test("every kind declares what it emits", () => {
 
 test("the registry names are exactly what the manifest says", () => {
   assert.deepEqual(MICROSOFT_TEAMS_KINDS.map((kind) => kind.name), [
+    "@particle-academy/microsoft_teams_ai_insight_get",
+    "@particle-academy/microsoft_teams_ai_insight_list",
+    "@particle-academy/microsoft_teams_attendance_record_list",
+    "@particle-academy/microsoft_teams_attendance_report_list",
+    "@particle-academy/microsoft_teams_meeting_create_or_get",
     "@particle-academy/microsoft_teams_meeting_create",
+    "@particle-academy/microsoft_teams_meeting_delete",
+    "@particle-academy/microsoft_teams_meeting_find",
     "@particle-academy/microsoft_teams_meeting_get",
-    "@particle-academy/microsoft_teams_transcript_list"
+    "@particle-academy/microsoft_teams_meeting_update",
+    "@particle-academy/microsoft_teams_recording_all_list",
+    "@particle-academy/microsoft_teams_recording_get",
+    "@particle-academy/microsoft_teams_recording_list",
+    "@particle-academy/microsoft_teams_subscription_create",
+    "@particle-academy/microsoft_teams_subscription_delete",
+    "@particle-academy/microsoft_teams_subscription_renew",
+    "@particle-academy/microsoft_teams_transcript_all_list",
+    "@particle-academy/microsoft_teams_transcript_get",
+    "@particle-academy/microsoft_teams_transcript_list",
+    "@particle-academy/microsoft_teams_recording_created_trigger",
+    "@particle-academy/microsoft_teams_transcript_created_trigger"
   ]);
+});
+
+test("a trigger takes no input port — it starts a run rather than continuing one", () => {
+  assert.deepEqual(MICROSOFT_TEAMS_KINDS.find((k) => k.name.endsWith("_recording_created_trigger"))?.inputs, []);
+  assert.deepEqual(MICROSOFT_TEAMS_KINDS.find((k) => k.name.endsWith("_transcript_created_trigger"))?.inputs, []);
 });

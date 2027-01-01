@@ -1,0 +1,130 @@
+{
+  "$comment": "POST /v1.0/subscriptions -- the Graph subscription reference and 'Get change notifications for transcripts and recordings', read 2027-01-01. The action both triggers' `create` names. changeType is `created` for both resources. The maximum lifetime is 4320 minutes, and a lifecycleNotificationUrl is REQUIRED for anything over an hour, so it is required here. A transcript notification is sent only if the subscription existed BEFORE transcription started. A tenant that switched Graph's transcript access off refuses a transcript subscription with 403 GraphAccessToTranscriptsDisabled; a recording one is unaffected. Resource data is not requested, so no encryption certificate is needed: the notification names the resource and transcript_get or recording_get reads it. Application permission OnlineMeetingTranscript.Read.All / OnlineMeetingRecording.Read.All.",
+  "operation": "subscription_create",
+  "kind": "subscription_create",
+  "title": "Teams subscription",
+  "description": "Subscribe to new Teams transcripts or recordings. The host's subscription machinery calls this; it is not a node most workflows need.",
+  "summary": "subscribe to transcripts or recordings",
+  "docs": "https://learn.microsoft.com/en-us/graph/api/subscription-post-subscriptions?view=graph-rest-1.0",
+  "sideEffects": "unsafe-to-replay",
+  "$idempotencyComment": "Graph refuses a second subscription with the same resource and changeType with 409, and the 409 does not carry the first one's id -- a retry after a timeout has to list to recover. Honestly unsafe-to-replay.",
+  "request": {
+    "method": "POST",
+    "path": "/v1.0/subscriptions",
+    "encoding": "json",
+    "constants": {
+      "changeType": "created"
+    }
+  },
+  "config": [
+    {
+      "type": "select",
+      "key": "resource",
+      "label": "Resource",
+      "required": true,
+      "default": "communications/onlineMeetings/getAllTranscripts",
+      "description": "What to watch. The tenant-wide resources need application permissions; the per-user one also takes delegated.",
+      "options": [
+        {
+          "value": "communications/onlineMeetings/getAllTranscripts",
+          "label": "every transcript in the tenant"
+        },
+        {
+          "value": "communications/onlineMeetings/getAllRecordings",
+          "label": "every recording in the tenant"
+        },
+        {
+          "value": "users/{userId}/onlineMeetings/getAllTranscripts",
+          "label": "one user's transcripts (replace {userId})"
+        }
+      ],
+      "send": {
+        "as": "resource",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "notificationUrl",
+      "label": "Notification URL",
+      "required": true,
+      "description": "The HTTPS URL the host mounts for the trigger. Graph validates it with a validationToken challenge before creating the subscription.",
+      "send": {
+        "as": "notificationUrl",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "lifecycleNotificationUrl",
+      "label": "Lifecycle notification URL",
+      "required": true,
+      "description": "Where Graph sends reauthorizationRequired, subscriptionRemoved and missed. REQUIRED: Graph refuses a subscription longer than an hour without one. May be the notification URL itself.",
+      "send": {
+        "as": "lifecycleNotificationUrl",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "expirationDateTime",
+      "label": "Expires at",
+      "required": true,
+      "description": "ISO 8601 UTC. The host computes now + the trigger's lifetime; Graph caps these resources at 4320 minutes (three days).",
+      "send": {
+        "as": "expirationDateTime",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "clientState",
+      "label": "Client state",
+      "required": true,
+      "description": "The connection's clientState. The host fills this from the connection -- never type a value here. Graph echoes it in every notification, and that echo is what verifies a delivery. At most 128 characters.",
+      "send": {
+        "as": "clientState",
+        "value": "string"
+      }
+    }
+  ],
+  "outputShape": [
+    {
+      "path": "data.id",
+      "type": "string",
+      "description": "The subscription id. subscription_renew and subscription_delete need it."
+    },
+    {
+      "path": "data.resource",
+      "type": "string",
+      "description": "What is watched."
+    },
+    {
+      "path": "data.expirationDateTime",
+      "type": "string",
+      "description": "When it expires, ISO 8601 UTC with a seven-digit fraction. The trigger's lease is built from this."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [
+      "changeType",
+      "resource",
+      "notificationUrl",
+      "lifecycleNotificationUrl",
+      "expirationDateTime",
+      "clientState"
+    ],
+    "reads": [
+      "id",
+      "resource",
+      "changeType",
+      "notificationUrl",
+      "expirationDateTime"
+    ]
+  }
+}

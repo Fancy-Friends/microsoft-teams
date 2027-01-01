@@ -1,0 +1,49 @@
+{
+  "$comment": "A subscription as Graph answers a create. The expiry is fixed so the lease a host builds from the fake is the same every time.",
+  "operation": "subscription_create",
+  "values": {
+    "resource": {
+      "$config": "resource",
+      "as": "string",
+      "default": "communications/onlineMeetings/getAllTranscripts"
+    },
+    "notificationUrl": {
+      "$config": "notificationUrl",
+      "as": "string",
+      "default": "https://host.example.test/hooks/microsoft-teams"
+    },
+    "clientState": {
+      "$config": "clientState",
+      "as": "string",
+      "fallback": {
+        "$fake": "id",
+        "prefix": "cs"
+      }
+    }
+  },
+  "response": {
+    "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#subscriptions/$entity",
+    "id": {
+      "$fake": "uuid"
+    },
+    "resource": {
+      "$ref": "resource"
+    },
+    "applicationId": {
+      "$fake": "uuid"
+    },
+    "changeType": "created",
+    "clientState": {
+      "$ref": "clientState"
+    },
+    "notificationUrl": {
+      "$ref": "notificationUrl"
+    },
+    "expirationDateTime": "2026-09-25T14:23:45.9356913Z",
+    "creatorId": {
+      "$fake": "uuid"
+    },
+    "latestSupportedTlsVersion": "v1_2",
+    "notificationContentType": "application/json"
+  }
+}
