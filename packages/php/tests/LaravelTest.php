@@ -24,20 +24,34 @@ it('registers through its service provider and merges its config', function () {
     expect(config('connectors.microsoft-teams.credentials'))->toBeArray();
 });
 
-it('fakes meeting_create and records it for assertSent', function () {
+it('fakes ai_insight_get and records it for assertSent', function () {
     TestApp::boot();
     MicrosoftTeams::fake();
     $config = [
         'userId' => 'example-userId',
-        'subject' => 'example-subject',
-        'startDateTime' => 'example-startDateTime',
-        'endDateTime' => 'example-endDateTime',
-        'passcodeRequired' => true,
+        'meetingId' => 'example-meetingId',
+        'aiInsightId' => 'example-aiInsightId',
     ];
-    $result = MicrosoftTeams::call('meeting_create', $config);
+    $result = MicrosoftTeams::call('ai_insight_get', $config);
 
     expect($result->mode->value)->toBe('fake');
-    MicrosoftTeams::assertSent('meeting_create', fn (array $sent): bool => $sent == $config);
+    MicrosoftTeams::assertSent('ai_insight_get', fn (array $sent): bool => $sent == $config);
     MicrosoftTeams::assertNotSent('no_such_operation');
     MicrosoftTeams::assertSentCount(1);
+});
+
+it('refuses a forged recording_created delivery before the app sees it', function () {
+    $app = TestApp::boot();
+    $app['router']->microsoftTeamsRecordingCreated('/hooks/microsoft-teams');
+    $response = TestApp::dispatch($app, Request::create('/hooks/microsoft-teams', 'POST', server: ['CONTENT_TYPE' => 'application/json'], content: '{"forged":true}'));
+
+    expect($response->getStatusCode())->toBe(401);
+});
+
+it('refuses a forged transcript_created delivery before the app sees it', function () {
+    $app = TestApp::boot();
+    $app['router']->microsoftTeamsTranscriptCreated('/hooks/microsoft-teams');
+    $response = TestApp::dispatch($app, Request::create('/hooks/microsoft-teams', 'POST', server: ['CONTENT_TYPE' => 'application/json'], content: '{"forged":true}'));
+
+    expect($response->getStatusCode())->toBe(401);
 });

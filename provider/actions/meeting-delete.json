@@ -1,0 +1,56 @@
+{
+  "$comment": "DELETE /v1.0/users/{userId}/onlineMeetings/{meetingId}, 204 with no body -- Microsoft Learn's onlinemeeting-delete, read 2027-01-01. OnlineMeetings.ReadWrite.All, under the application access policy.",
+  "operation": "meeting_delete",
+  "kind": "meeting_delete",
+  "title": "Delete meeting",
+  "description": "Delete a Teams meeting.",
+  "summary": "delete a Teams meeting",
+  "icon": "🗑️",
+  "docs": "https://learn.microsoft.com/en-us/graph/api/onlinemeeting-delete?view=graph-rest-1.0",
+  "sideEffects": "idempotent",
+  "$sideEffectsComment": "Deleting a meeting that is already gone answers 404 and deletes nothing else.",
+  "request": {
+    "method": "DELETE",
+    "path": "/v1.0/users/{userId}/onlineMeetings/{meetingId}"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "userId",
+      "label": "User ID",
+      "required": true,
+      "description": "The meeting organizer's Microsoft Entra object id.",
+      "send": {
+        "in": "path",
+        "as": "userId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "meetingId",
+      "label": "Meeting ID",
+      "required": true,
+      "description": "The onlineMeeting id -- meeting_get's or meeting_find's data.id.",
+      "send": {
+        "in": "path",
+        "as": "meetingId",
+        "value": "string"
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against. Graph answers 204 with no body, so this is the only thing published."
+    }
+  ],
+  "contract": {
+    "sends": [],
+    "reads": []
+  }
+}

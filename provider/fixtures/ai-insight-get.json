@@ -1,0 +1,44 @@
+{
+  "$comment": "A short summary with one action item.",
+  "operation": "ai_insight_get",
+  "response": {
+    "id": {
+      "$config": "aiInsightId",
+      "as": "string",
+      "fallback": {
+        "$fake": "id",
+        "prefix": "insight"
+      }
+    },
+    "callId": {
+      "$fake": "uuid"
+    },
+    "contentCorrelationId": {
+      "$fake": "uuid"
+    },
+    "createdDateTime": "2026-09-22T15:02:11.0000000Z",
+    "endDateTime": "2026-09-22T14:29:12.0000000Z",
+    "meetingNotes": [
+      {
+        "title": "Launch plan",
+        "text": "The team agreed the launch date.",
+        "subpoints": [
+          {
+            "title": "Date",
+            "text": "Launch moves to the first week of October."
+          }
+        ]
+      }
+    ],
+    "actionItems": [
+      {
+        "title": "Send the brief",
+        "text": "Send the launch brief to marketing.",
+        "ownerDisplayName": "Ada Lovelace"
+      }
+    ],
+    "viewpoint": {
+      "mentionEvents": []
+    }
+  }
+}

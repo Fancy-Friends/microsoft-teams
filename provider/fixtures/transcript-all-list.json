@@ -1,0 +1,36 @@
+{
+  "$comment": "One transcript, last page.",
+  "operation": "transcript_all_list",
+  "response": {
+    "value": [
+      {
+        "id": {
+          "$fake": "id",
+          "prefix": "transcript"
+        },
+        "meetingId": {
+          "$fake": "id",
+          "prefix": "MSo"
+        },
+        "callId": {
+          "$fake": "uuid"
+        },
+        "createdDateTime": "2026-09-22T14:30:05.0000000Z",
+        "endDateTime": "2026-09-22T14:30:10.0000000Z",
+        "contentCorrelationId": {
+          "$fake": "uuid"
+        },
+        "transcriptContentUrl": "https://graph.microsoft.com/v1.0/users/u/onlineMeetings/m/transcripts/t/content",
+        "meetingOrganizer": {
+          "user": {
+            "id": {
+              "$fake": "id",
+              "prefix": "u"
+            },
+            "displayName": "Ada Lovelace"
+          }
+        }
+      }
+    ]
+  }
+}

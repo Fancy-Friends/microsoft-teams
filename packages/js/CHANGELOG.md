@@ -12,6 +12,48 @@ derived — somebody has to write what changed — but writing it in the
 provider repo would be a hand-edit that `.weaver.json` flags and the next
 sync destroys.
 
+## [0.3.0] — 2027-01-01
+
+### Added
+
+- **Meetings, attendance, recordings, transcripts and Copilot notes.** This
+  fills the Teams gaps in the owner's 2027-01-01 order. Fourteen
+  operations:
+  - Meetings:
+    - `meeting_update`: a JSON object of changes is the PATCH body.
+    - `meeting_delete`.
+    - `meeting_find`: by join link or join meeting ID.
+    - `meeting_create_or_get`: keyed by your own external id, so a retry
+      answers the same meeting.
+  - Attendance: `attendance_report_list` and `attendance_record_list`.
+  - Transcripts and recordings:
+    - `transcript_get`, `recording_list` and `recording_get`.
+    - `transcript_all_list` and `recording_all_list`: every transcript or
+      recording one organiser's meetings produced in a window. This is how a
+      host catches up after a notification gap. Application permission only.
+  - Copilot notes: `ai_insight_list` and `ai_insight_get`. They need a
+    Microsoft 365 Copilot licence for every user.
+- **Two triggers, `transcript_created` and `recording_created`**, on
+  Graph change notifications.
+  - Supporting operations: `subscription_create`, `subscription_renew` and
+    `subscription_delete`.
+  - Subscriptions last up to three days. Graph requires a lifecycle URL for
+    any subscription longer than an hour, so that URL is required here.
+  - Deliveries are verified by the echoed `clientState`, a new optional
+    credential. The host answers the `validationToken` challenge.
+- **Scopes**: `OnlineMeetingRecording.Read.All` and
+  `OnlineMeetingArtifact.Read.All`. `OnlineMeetingAiInsight.Read.All` is
+  deliberately not requested by default, because it is useless without
+  Copilot licences.
+- **A setup step that says where transcripts come from.** Graph serves
+  transcripts and recordings only for meetings backed by a calendar event.
+  Meetings made with `meeting_create` or `meeting_create_or_get` never
+  have any. Use `meeting_find` with the join link of a meeting scheduled in
+  Outlook or Teams.
+
+**Consumer action:** none for existing operations. To use the new ones,
+re-consent with the two added scopes.
+
 ## [0.2.2] — 2026-11-08
 
 ### Changed

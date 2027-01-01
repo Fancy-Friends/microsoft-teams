@@ -1,0 +1,92 @@
+{
+  "$comment": "GET /v1.0/copilot/users/{userId}/onlineMeetings/{meetingId}/aiInsights/{aiInsightId} -- Microsoft Learn's callaiinsight-get, read 2027-01-01. Notes, action items and mentions. Same licence and access caveats as ai_insight_list.",
+  "operation": "ai_insight_get",
+  "kind": "ai_insight_get",
+  "title": "Get meeting insight",
+  "description": "Read the Copilot notes and action items of a Teams meeting (needs Microsoft 365 Copilot).",
+  "summary": "a meeting's Copilot notes",
+  "icon": "✨",
+  "docs": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/meeting-insights/callaiinsight-get",
+  "sideEffects": "none",
+  "request": {
+    "method": "GET",
+    "path": "/v1.0/copilot/users/{userId}/onlineMeetings/{meetingId}/aiInsights/{aiInsightId}",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "userId",
+      "label": "User ID",
+      "required": true,
+      "description": "The meeting organizer's Microsoft Entra object id.",
+      "send": {
+        "in": "path",
+        "as": "userId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "meetingId",
+      "label": "Meeting ID",
+      "required": true,
+      "description": "The onlineMeeting id -- meeting_get's or meeting_find's data.id.",
+      "send": {
+        "in": "path",
+        "as": "meetingId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "aiInsightId",
+      "label": "Insight ID",
+      "required": true,
+      "description": "From ai_insight_list's data.value[].id.",
+      "send": {
+        "in": "path",
+        "as": "aiInsightId",
+        "value": "string"
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "data.meetingNotes",
+      "type": "array",
+      "description": "Notes: title, text and subpoints."
+    },
+    {
+      "path": "data.actionItems",
+      "type": "array",
+      "description": "Action items: title, text and ownerDisplayName."
+    },
+    {
+      "path": "data.viewpoint.mentionEvents",
+      "type": "array",
+      "description": "Where the user was mentioned."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [],
+    "reads": [
+      "id",
+      "callId",
+      "contentCorrelationId",
+      "createdDateTime",
+      "endDateTime",
+      "meetingNotes",
+      "actionItems",
+      "viewpoint"
+    ]
+  }
+}

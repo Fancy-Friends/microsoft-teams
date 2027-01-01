@@ -1,0 +1,145 @@
+{
+  "$comment": "GET /v1.0/users/{userId}/onlineMeetings/getAllTranscripts(meetingOrganizerUserId='{userId}',startDateTime=...,endDateTime=...) -- Microsoft Learn's onlinemeeting-getalltranscripts, read 2027-01-01. Every transcript of meetings the user organised, across meetings -- the way to catch up after a notification gap. APPLICATION permission only (OnlineMeetingTranscript.Read.All); delegated is not supported. Channel meetings are not included. The function's arguments live in the PATH, so the window is a required pair here: an open-ended call is a different URL. Microsoft documents a known issue where a reset page token returns duplicates, so de-duplicate by id.",
+  "operation": "transcript_all_list",
+  "kind": "transcript_all_list",
+  "title": "List all transcripts",
+  "description": "List every transcript of the meetings one user organised, in a time window.",
+  "summary": "a user's transcripts",
+  "icon": "📝",
+  "docs": "https://learn.microsoft.com/en-us/graph/api/onlinemeeting-getalltranscripts?view=graph-rest-1.0",
+  "sideEffects": "none",
+  "request": {
+    "method": "GET",
+    "path": "/v1.0/users/{userId}/onlineMeetings/getAllTranscripts(meetingOrganizerUserId='{userId}',startDateTime={startDateTime},endDateTime={endDateTime})",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "userId",
+      "label": "User ID",
+      "required": true,
+      "description": "The organizer's Microsoft Entra object id. It is both the path's user and the function's meetingOrganizerUserId.",
+      "send": {
+        "in": "path",
+        "as": "userId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "startDateTime",
+      "label": "From",
+      "required": true,
+      "description": "Only transcripts created at or after this instant, ISO 8601 UTC (e.g. 2026-09-01T00:00:00Z).",
+      "send": {
+        "in": "path",
+        "as": "startDateTime",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "endDateTime",
+      "label": "To",
+      "required": true,
+      "description": "Only transcripts created before this instant, ISO 8601 UTC.",
+      "send": {
+        "in": "path",
+        "as": "endDateTime",
+        "value": "string"
+      }
+    },
+    {
+      "type": "number",
+      "key": "top",
+      "label": "Page size",
+      "min": 1,
+      "max": 100,
+      "description": "How many transcripts per page. Graph pages with @odata.nextLink; pass its skiptoken back as Page token.",
+      "send": {
+        "in": "query",
+        "as": "$top",
+        "value": "integer",
+        "omitEmpty": true
+      }
+    },
+    {
+      "type": "text",
+      "key": "skipToken",
+      "label": "Page token",
+      "description": "The $skiptoken from the previous page's @odata.nextLink. Empty for the first page.",
+      "send": {
+        "in": "query",
+        "as": "$skiptoken",
+        "value": "string",
+        "omitEmpty": true
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "data.value",
+      "type": "array",
+      "description": "The transcripts in the window."
+    },
+    {
+      "path": "data.value[].id",
+      "type": "string",
+      "description": "The transcript id."
+    },
+    {
+      "path": "data.value[].meetingId",
+      "type": "string",
+      "description": "The meeting it belongs to."
+    },
+    {
+      "path": "data.value[].callId",
+      "type": "string",
+      "description": "Which run of the meeting it came from."
+    },
+    {
+      "path": "data.value[].createdDateTime",
+      "type": "string",
+      "description": "When it was created, ISO 8601."
+    },
+    {
+      "path": "data.value[].contentCorrelationId",
+      "type": "string",
+      "description": "The same value on a transcript and the recording of the same run -- how the two are paired."
+    },
+    {
+      "path": "data.value[].transcriptContentUrl",
+      "type": "string",
+      "description": "A Graph URL answering the WebVTT text with the same access token. This connector does not download it."
+    },
+    {
+      "path": "data.value[].meetingOrganizer.user.id",
+      "type": "string",
+      "description": "The organizer's user id."
+    },
+    {
+      "path": "data.@odata.nextLink",
+      "type": "string",
+      "description": "Present when there is another page; its $skiptoken is the next Page token."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [
+      "$top",
+      "$skiptoken"
+    ],
+    "reads": [
+      "value",
+      "@odata.nextLink"
+    ]
+  }
+}

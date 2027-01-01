@@ -39,9 +39,27 @@ final class MicrosoftTeamsFlow
 {
     /** @var list<class-string> */
     public const EXECUTORS = [
+        AiInsightGetExecutor::class,
+        AiInsightListExecutor::class,
+        AttendanceRecordListExecutor::class,
+        AttendanceReportListExecutor::class,
+        MeetingCreateOrGetExecutor::class,
         MeetingCreateExecutor::class,
+        MeetingDeleteExecutor::class,
+        MeetingFindExecutor::class,
         MeetingGetExecutor::class,
+        MeetingUpdateExecutor::class,
+        RecordingAllListExecutor::class,
+        RecordingGetExecutor::class,
+        RecordingListExecutor::class,
+        SubscriptionCreateExecutor::class,
+        SubscriptionDeleteExecutor::class,
+        SubscriptionRenewExecutor::class,
+        TranscriptAllListExecutor::class,
+        TranscriptGetExecutor::class,
         TranscriptListExecutor::class,
+        RecordingCreatedTriggerExecutor::class,
+        TranscriptCreatedTriggerExecutor::class,
     ];
 
     /**

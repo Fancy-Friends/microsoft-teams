@@ -1,0 +1,81 @@
+{
+  "$comment": "GET /v1.0/users/{userId}/onlineMeetings?$filter=... -- Microsoft Learn's onlinemeeting-get, read 2027-01-01. Graph supports exactly two filters here: JoinWebUrl eq '<url>' and joinMeetingIdSettings/joinMeetingId eq '<id>'. The answer is a COLLECTION holding one meeting (value[0]), not the entity. This is how a meeting nobody created through this connector -- one a person scheduled in Outlook, which is also the only kind that gets transcripts and recordings -- is turned into an id. An attendee may call it too, not only the organizer.",
+  "operation": "meeting_find",
+  "kind": "meeting_find",
+  "title": "Find meeting",
+  "description": "Find a Teams meeting by its join link or its join meeting ID.",
+  "summary": "find a Teams meeting",
+  "icon": "🔎",
+  "docs": "https://learn.microsoft.com/en-us/graph/api/onlinemeeting-get?view=graph-rest-1.0",
+  "sideEffects": "none",
+  "request": {
+    "method": "GET",
+    "path": "/v1.0/users/{userId}/onlineMeetings",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "userId",
+      "label": "User ID",
+      "required": true,
+      "description": "The Entra object id of the organizer, or of an attendee.",
+      "send": {
+        "in": "path",
+        "as": "userId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "filter",
+      "label": "Filter",
+      "required": true,
+      "placeholder": "JoinWebUrl eq 'https://teams.microsoft.com/l/meetup-join/...'",
+      "description": "One of Graph's two supported filters: JoinWebUrl eq '<join link>' or joinMeetingIdSettings/joinMeetingId eq '<meeting ID>'. A quote inside the value is written twice ('').",
+      "send": {
+        "in": "query",
+        "as": "$filter",
+        "value": "string"
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "data.value",
+      "type": "array",
+      "description": "The matching meetings -- one when the filter matched, none when it did not."
+    },
+    {
+      "path": "data.value[].id",
+      "type": "string",
+      "description": "The meeting's id, for meeting_get, transcript_list and the rest."
+    },
+    {
+      "path": "data.value[].joinWebUrl",
+      "type": "string",
+      "description": "The join link."
+    },
+    {
+      "path": "data.value[].subject",
+      "type": "string",
+      "description": "The meeting's subject."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [
+      "$filter"
+    ],
+    "reads": [
+      "value"
+    ]
+  }
+}

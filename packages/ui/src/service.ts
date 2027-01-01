@@ -104,6 +104,14 @@ export const MICROSOFT_TEAMS_CREDENTIALS = [
     "secret": true,
     "optional": true,
     "help": "Per connected Microsoft account; issued only when the consent request includes offline_access. Every refresh answers with a NEW one -- persist it."
+  },
+  {
+    "key": "clientState",
+    "label": "Client state",
+    "scope": "account",
+    "secret": true,
+    "optional": true,
+    "help": "A secret the host chooses per connection and sends as clientState on every subscription. Graph echoes it inside every notification, and that echo is the ONLY thing that authenticates a delivery -- Graph does not sign them. At most 128 characters. Needed only for the transcript_created and recording_created triggers."
   }
 ] as const;
 
@@ -132,6 +140,8 @@ export const MICROSOFT_TEAMS_OAUTH = {
   "scopes": [
     "OnlineMeetings.ReadWrite.All",
     "OnlineMeetingTranscript.Read.All",
+    "OnlineMeetingRecording.Read.All",
+    "OnlineMeetingArtifact.Read.All",
     "offline_access"
   ],
   "accessTokenCredential": "accessToken",

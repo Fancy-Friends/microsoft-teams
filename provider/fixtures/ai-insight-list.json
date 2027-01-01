@@ -1,0 +1,22 @@
+{
+  "$comment": "One insight.",
+  "operation": "ai_insight_list",
+  "response": {
+    "value": [
+      {
+        "id": {
+          "$fake": "id",
+          "prefix": "insight"
+        },
+        "callId": {
+          "$fake": "uuid"
+        },
+        "contentCorrelationId": {
+          "$fake": "uuid"
+        },
+        "createdDateTime": "2026-09-22T15:02:11.0000000Z",
+        "endDateTime": "2026-09-22T14:29:12.0000000Z"
+      }
+    ]
+  }
+}

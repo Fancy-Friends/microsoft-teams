@@ -1,0 +1,145 @@
+{
+  "$comment": "POST /v1.0/users/{userId}/onlineMeetings/createOrGet -- Microsoft Learn's onlinemeeting-createorget, read 2027-01-01. 201 when it created the meeting, 200 when one with the same externalId already existed for this user; the key is tenant + user + externalId. Without times Graph starts it now for an hour; an end without a start is refused. Like meeting_create, the meeting has no calendar event, so it gets no transcript or recording through Graph.",
+  "operation": "meeting_create_or_get",
+  "kind": "meeting_create_or_get",
+  "title": "Create or get meeting",
+  "description": "Create a Teams meeting for your own external id, or get the one already made for it.",
+  "summary": "create or get a Teams meeting",
+  "icon": "🎥",
+  "docs": "https://learn.microsoft.com/en-us/graph/api/onlinemeeting-createorget?view=graph-rest-1.0",
+  "sideEffects": "idempotent",
+  "$sideEffectsComment": "externalId IS the idempotency key: a retry with the same one answers the meeting the first call made, 200 instead of 201.",
+  "request": {
+    "method": "POST",
+    "path": "/v1.0/users/{userId}/onlineMeetings/createOrGet",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "userId",
+      "label": "User ID",
+      "required": true,
+      "description": "The meeting organizer's Microsoft Entra object id.",
+      "send": {
+        "in": "path",
+        "as": "userId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "externalId",
+      "label": "External ID",
+      "required": true,
+      "description": "Your own id for this meeting -- a booking or ticket id. The same one always answers the same meeting for this user.",
+      "send": {
+        "as": "externalId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "subject",
+      "label": "Subject",
+      "description": "The meeting's title.",
+      "send": {
+        "as": "subject",
+        "value": "string",
+        "omitEmpty": true
+      }
+    },
+    {
+      "type": "text",
+      "key": "startDateTime",
+      "label": "Starts at",
+      "description": "ISO 8601 with an offset. Empty starts it now.",
+      "send": {
+        "as": "startDateTime",
+        "value": "string",
+        "omitEmpty": true
+      }
+    },
+    {
+      "type": "text",
+      "key": "endDateTime",
+      "label": "Ends at",
+      "description": "ISO 8601 with an offset. Empty ends it an hour after the start. An end without a start is refused.",
+      "send": {
+        "as": "endDateTime",
+        "value": "string",
+        "omitEmpty": true
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "data.id",
+      "type": "string",
+      "description": "The meeting's id."
+    },
+    {
+      "path": "data.joinWebUrl",
+      "type": "string",
+      "description": "The join link."
+    },
+    {
+      "path": "data.subject",
+      "type": "string",
+      "description": "The meeting's subject."
+    },
+    {
+      "path": "data.startDateTime",
+      "type": "string",
+      "description": "ISO 8601."
+    },
+    {
+      "path": "data.endDateTime",
+      "type": "string",
+      "description": "ISO 8601."
+    },
+    {
+      "path": "data.allowTranscription",
+      "type": "boolean",
+      "description": "Whether the meeting may be transcribed."
+    },
+    {
+      "path": "data.recordAutomatically",
+      "type": "boolean",
+      "description": "Whether recording starts by itself."
+    },
+    {
+      "path": "data.externalId",
+      "type": "string",
+      "description": "The external id, echoed."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [
+      "externalId",
+      "subject",
+      "startDateTime",
+      "endDateTime"
+    ],
+    "reads": [
+      "id",
+      "joinWebUrl",
+      "subject",
+      "startDateTime",
+      "endDateTime",
+      "allowRecording",
+      "allowTranscription",
+      "recordAutomatically",
+      "participants",
+      "externalId"
+    ]
+  }
+}

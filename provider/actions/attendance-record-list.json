@@ -1,0 +1,100 @@
+{
+  "$comment": "GET /v1.0/users/{userId}/onlineMeetings/{meetingId}/attendanceReports/{reportId}/attendanceRecords -- Microsoft Learn's attendancerecord-list, read 2027-01-01. One record per attendee, with every join and leave. OnlineMeetingArtifact.Read.All.",
+  "operation": "attendance_record_list",
+  "kind": "attendance_record_list",
+  "title": "List attendance",
+  "description": "List who attended one run of a Teams meeting, and for how long.",
+  "summary": "a meeting's attendees",
+  "icon": "🧾",
+  "docs": "https://learn.microsoft.com/en-us/graph/api/attendancerecord-list?view=graph-rest-1.0",
+  "sideEffects": "none",
+  "request": {
+    "method": "GET",
+    "path": "/v1.0/users/{userId}/onlineMeetings/{meetingId}/attendanceReports/{reportId}/attendanceRecords",
+    "encoding": "json"
+  },
+  "config": [
+    {
+      "type": "text",
+      "key": "userId",
+      "label": "User ID",
+      "required": true,
+      "description": "The meeting organizer's Microsoft Entra object id.",
+      "send": {
+        "in": "path",
+        "as": "userId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "meetingId",
+      "label": "Meeting ID",
+      "required": true,
+      "description": "The onlineMeeting id -- meeting_get's or meeting_find's data.id.",
+      "send": {
+        "in": "path",
+        "as": "meetingId",
+        "value": "string"
+      }
+    },
+    {
+      "type": "text",
+      "key": "reportId",
+      "label": "Report ID",
+      "required": true,
+      "description": "From attendance_report_list's data.value[].id.",
+      "send": {
+        "in": "path",
+        "as": "reportId",
+        "value": "string"
+      }
+    }
+  ],
+  "defaultConfig": {
+    "mode": "auto"
+  },
+  "outputShape": [
+    {
+      "path": "data.value",
+      "type": "array",
+      "description": "One record per attendee."
+    },
+    {
+      "path": "data.value[].emailAddress",
+      "type": "string",
+      "description": "The attendee's email, when Teams knows it."
+    },
+    {
+      "path": "data.value[].role",
+      "type": "string",
+      "description": "Organizer, Presenter or Attendee."
+    },
+    {
+      "path": "data.value[].totalAttendanceInSeconds",
+      "type": "number",
+      "description": "Time in the meeting, summed over every interval."
+    },
+    {
+      "path": "data.value[].identity.displayName",
+      "type": "string",
+      "description": "The attendee's display name."
+    },
+    {
+      "path": "data.value[].attendanceIntervals",
+      "type": "array",
+      "description": "Each join and leave: joinDateTime, leaveDateTime, durationInSeconds."
+    },
+    {
+      "path": "mode",
+      "type": "string",
+      "description": "Which estate this ran against: fake, sandbox or live."
+    }
+  ],
+  "contract": {
+    "sends": [],
+    "reads": [
+      "value"
+    ]
+  }
+}

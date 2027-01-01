@@ -1,0 +1,46 @@
+{
+  "$comment": "The meeting createOrGet answers, with the external id echoed.",
+  "operation": "meeting_create_or_get",
+  "response": {
+    "id": {
+      "$fake": "id",
+      "prefix": "MSo"
+    },
+    "subject": {
+      "$config": "subject",
+      "as": "string",
+      "default": "Weekly sync"
+    },
+    "startDateTime": "2026-09-22T14:00:00Z",
+    "endDateTime": "2026-09-22T14:30:00Z",
+    "joinWebUrl": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_abc123%40thread.v2/0",
+    "allowRecording": true,
+    "allowTranscription": true,
+    "recordAutomatically": false,
+    "participants": {
+      "organizer": {
+        "identity": {
+          "user": {
+            "id": {
+              "$config": "userId",
+              "as": "string",
+              "fallback": {
+                "$fake": "id",
+                "prefix": "u"
+              }
+            },
+            "displayName": "Ada Lovelace"
+          }
+        }
+      }
+    },
+    "externalId": {
+      "$config": "externalId",
+      "as": "string",
+      "fallback": {
+        "$fake": "id",
+        "prefix": "ext"
+      }
+    }
+  }
+}

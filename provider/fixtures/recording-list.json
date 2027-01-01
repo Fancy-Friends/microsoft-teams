@@ -1,0 +1,40 @@
+{
+  "$comment": "One recording.",
+  "operation": "recording_list",
+  "response": {
+    "value": [
+      {
+        "id": {
+          "$fake": "id",
+          "prefix": "recording"
+        },
+        "meetingId": {
+          "$config": "meetingId",
+          "as": "string",
+          "fallback": {
+            "$fake": "id",
+            "prefix": "MSo"
+          }
+        },
+        "callId": {
+          "$fake": "uuid"
+        },
+        "createdDateTime": "2026-09-22T14:30:05.0000000Z",
+        "endDateTime": "2026-09-22T14:30:10.0000000Z",
+        "contentCorrelationId": {
+          "$fake": "uuid"
+        },
+        "recordingContentUrl": "https://graph.microsoft.com/v1.0/users/u/onlineMeetings/m/recordings/t/content",
+        "meetingOrganizer": {
+          "user": {
+            "id": {
+              "$fake": "id",
+              "prefix": "u"
+            },
+            "displayName": "Ada Lovelace"
+          }
+        }
+      }
+    ]
+  }
+}

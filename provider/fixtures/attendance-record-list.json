@@ -1,0 +1,32 @@
+{
+  "$comment": "One attendee, one interval.",
+  "operation": "attendance_record_list",
+  "response": {
+    "value": [
+      {
+        "id": {
+          "$fake": "uuid"
+        },
+        "emailAddress": "ada@example.test",
+        "role": "Organizer",
+        "totalAttendanceInSeconds": 1701,
+        "identity": {
+          "id": {
+            "$fake": "uuid"
+          },
+          "displayName": "Ada Lovelace",
+          "tenantId": {
+            "$fake": "uuid"
+          }
+        },
+        "attendanceIntervals": [
+          {
+            "joinDateTime": "2026-09-22T14:00:51.0000000Z",
+            "leaveDateTime": "2026-09-22T14:29:12.0000000Z",
+            "durationInSeconds": 1701
+          }
+        ]
+      }
+    ]
+  }
+}
