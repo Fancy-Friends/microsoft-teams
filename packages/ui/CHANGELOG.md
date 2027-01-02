@@ -12,6 +12,43 @@ derived — somebody has to write what changed — but writing it in the
 provider repo would be a hand-edit that `.weaver.json` flags and the next
 sync destroys.
 
+## [0.3.1] — 2027-01-01
+
+### Fixed
+
+- **A mistyped mode no longer calls the live account.** The PHP and Node
+  packages now require fancy-connector-core **0.18.1** or newer. Before it,
+  PHP read a mode it did not recognise — `Fake`, `LIVE`, a typo for
+  `sandbox` — as auto, which is LIVE once credentials are passed: `MICROSOFT_TEAMS_MODE=Fake`
+  wrote to the real account. An unknown mode is now refused with
+  `ConnectorModeException`, naming the value, before any request. An empty
+  value still means auto, in all three runtimes (Node and Python used to
+  refuse it). **If your app starts to refuse after upgrading, correct the
+  mode setting: until now it was calling the live account.**
+
+### Added
+
+- **A plain PHP client for any PHP project:** `ParticleAcademy\MicrosoftTeams\MicrosoftTeamsClient` takes
+  its mode and credentials as plain constructor values and has one method
+  per operation — `(new MicrosoftTeamsClient(mode: 'fake'))->aiInsightGet([...])` — or `call('ai_insight_get', [...])` by name. It needs no framework; Laravel is suggested,
+  never required.
+- **A CI job that keeps it true:** the package is installed into an empty
+  project with no dev dependencies, and fails if a `laravel/*` or
+  `illuminate/*` package came along, if Illuminate is used outside
+  `src/Laravel/`, or if a fake call through the plain client does not answer.
+- **The README shows one call four ways** — plain PHP, the Laravel facade,
+  Node, Python — and says what is true: each package stands alone, and
+  fancy-flow is optional.
+
+### Changed
+
+- **The Laravel facade, `MicrosoftTeams::fake()` and the service provider now resolve
+  `ParticleAcademy\MicrosoftTeams\MicrosoftTeamsClient`.** `ParticleAcademy\MicrosoftTeams\Laravel\MicrosoftTeamsClient` still works, as a
+  deprecated subclass that takes the old settings array. **Consumer action:**
+  an app that binds, replaces or mocks `Laravel\MicrosoftTeamsClient` in the container
+  must switch to `ParticleAcademy\MicrosoftTeams\MicrosoftTeamsClient`, because the facade no longer resolves
+  the old name.
+
 ## [0.3.0] — 2027-01-01
 
 ### Added

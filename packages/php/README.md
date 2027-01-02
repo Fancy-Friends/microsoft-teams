@@ -2,21 +2,95 @@
 
 [![Fancified](art/fancified.svg)](https://particle.academy)
 
-Microsoft Teams for [fancy-flow][flow] — as **four imported, versioned packages**, one
-per runtime. Not vendored source: a copy cannot be upgraded, and third-party APIs
-change.
+Microsoft Teams as **four imported, versioned packages**, one per runtime: PHP (plain,
+with a Laravel facade when Laravel is there), Node, Python, and a `ui` package for
+[fancy-flow][flow]. Each works standalone, in any project; fancy-flow is optional.
+Not vendored source: a copy cannot be upgraded, and third-party APIs change.
 
 [flow]: https://github.com/Particle-Academy/fancy-flow
 
 | Runtime | Package | Install |
 |---|---|---|
-| Authoring surface (every host) | `@particle-academy/microsoft-teams-ui` | `npm install @particle-academy/microsoft-teams-ui` |
+| PHP 8.4+, any project (Laravel facade included) | `particle-academy/microsoft-teams-php` | `composer require particle-academy/microsoft-teams-php` |
 | Node | `@particle-academy/microsoft-teams-js` | `npm install @particle-academy/microsoft-teams-js` |
-| PHP 8.4+ | `particle-academy/microsoft-teams-php` | `composer require particle-academy/microsoft-teams-php` |
 | Python 3.11+ | `fancy-microsoft-teams` | `pip install fancy-microsoft-teams` |
+| fancy-flow authoring surface | `@particle-academy/microsoft-teams-ui` | `npm install @particle-academy/microsoft-teams-ui` |
 
-The `ui` package is the editor surface and is React on every host — a PHP or
-Python project installs it *and* its own runtime package, and never the `js` one.
+The `ui` package is the fancy-flow editor surface and is React on every host — a
+PHP or Python project using fancy-flow installs it *and* its own runtime package,
+and never the `js` one. Without fancy-flow you do not need it.
+
+## Use it
+
+Each package stands on its own. None of them needs a framework, and [fancy-flow][flow]
+is optional: it is what the `ui` package plugs into, not something the runtime
+packages depend on. Every example below runs in `fake` mode, so it works on a fresh
+install before you have an account; drop the mode (or set it to `live`) and pass
+credentials to reach Microsoft Teams.
+
+### PHP — any project
+
+```php
+use ParticleAcademy\MicrosoftTeams\MicrosoftTeamsClient;
+
+$client = new MicrosoftTeamsClient(mode: 'fake');
+
+$result = $client->aiInsightGet([
+    'userId' => 'your-user-id',
+    'meetingId' => 'your-meeting-id',
+    'aiInsightId' => 'your-ai-insight-id',
+]);
+
+$result->data; // the payload
+```
+
+One method per operation, or `$client->call('ai_insight_get', [...])` by name. A real
+call takes `new MicrosoftTeamsClient(mode: 'live', credentials: [...])`. Composer installs no
+Laravel package for this.
+
+### PHP — with Laravel
+
+The service provider and the facade are discovered automatically; nothing else changes.
+
+```php
+use ParticleAcademy\MicrosoftTeams\Laravel\MicrosoftTeams;
+
+$result = MicrosoftTeams::aiInsightGet([
+    'userId' => 'your-user-id',
+    'meetingId' => 'your-meeting-id',
+    'aiInsightId' => 'your-ai-insight-id',
+]);
+```
+
+Credentials and the mode are read from `config('connectors.microsoft-teams')`, filled from the
+environment (`MICROSOFT_TEAMS_MODE` and the credential variables);
+`php artisan vendor:publish --tag=microsoft-teams-config` copies the file to
+`config/connectors/microsoft-teams.php`. In a test, `MicrosoftTeams::fake()`
+answers every call from the faker and records it for `assertSent`.
+
+### Node
+
+```ts
+import { microsoftTeamsAiInsightGet } from "@particle-academy/microsoft-teams-js";
+
+const result = await microsoftTeamsAiInsightGet({ config: {
+  "userId": "your-user-id",
+  "meetingId": "your-meeting-id",
+  "aiInsightId": "your-ai-insight-id"
+}, mode: "fake" });
+```
+
+### Python
+
+```python
+from fancy_microsoft_teams import ai_insight_get
+
+result = ai_insight_get({
+    "userId": "your-user-id",
+    "meetingId": "your-meeting-id",
+    "aiInsightId": "your-ai-insight-id",
+}, mode="fake")
+```
 
 ## What it costs you
 
