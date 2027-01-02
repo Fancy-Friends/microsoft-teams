@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ParticleAcademy\MicrosoftTeams\Laravel;
 
+use ParticleAcademy\MicrosoftTeams\MicrosoftTeamsClient;
 use Illuminate\Support\Facades\Facade;
 use ParticleAcademy\Connectors\ConnectorResult;
 
@@ -13,10 +14,30 @@ use ParticleAcademy\Connectors\ConnectorResult;
  */
 
 /**
- * Microsoft Teams, the Laravel way: MicrosoftTeams::call('<operation>', [...]) runs an action, and
- * MicrosoftTeams::fake() answers every call from the connector's faker and records it.
+ * Microsoft Teams, the Laravel way: MicrosoftTeams::aiInsightGet([...]), or MicrosoftTeams::call('<operation>', [...]), runs an action, and
+ * MicrosoftTeams::fake() answers every call from the connector's faker and records it. Both
+ * are the plain-PHP MicrosoftTeamsClient underneath, which needs no framework at all.
  *
  * @method static ConnectorResult call(string $operation, array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult aiInsightGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult aiInsightList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult attendanceRecordList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult attendanceReportList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult meetingCreateOrGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult meetingCreate(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult meetingDelete(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult meetingFind(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult meetingGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult meetingUpdate(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult recordingAllList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult recordingGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult recordingList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult subscriptionCreate(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult subscriptionDelete(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult subscriptionRenew(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult transcriptAllList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult transcriptGet(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
+ * @method static ConnectorResult transcriptList(array $config = [], mixed $input = null, ?string $idempotencyKey = null, ?array $credentials = null)
  * @method static void assertSent(string $operation, ?callable $callback = null)
  * @method static void assertNotSent(string $operation, ?callable $callback = null)
  * @method static void assertNothingSent()
@@ -27,7 +48,7 @@ final class MicrosoftTeams extends Facade
     /** Swap in the fake: no request leaves the app, and every call is recorded. */
     public static function fake(): MicrosoftTeamsFake
     {
-        $fake = new MicrosoftTeamsFake((array) static::$app['config']->get('connectors.microsoft-teams', []));
+        $fake = MicrosoftTeamsFake::fromSettings((array) static::$app['config']->get('connectors.microsoft-teams', []));
         static::swap($fake);
 
         return $fake;

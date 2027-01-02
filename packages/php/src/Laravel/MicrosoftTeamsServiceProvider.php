@@ -6,6 +6,7 @@ namespace ParticleAcademy\MicrosoftTeams\Laravel;
 
 use ParticleAcademy\MicrosoftTeams\Laravel\Http\RecordingCreatedWebhook;
 use ParticleAcademy\MicrosoftTeams\Laravel\Http\TranscriptCreatedWebhook;
+use ParticleAcademy\MicrosoftTeams\MicrosoftTeamsClient as Client;
 use Illuminate\Routing\Router;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,6 +25,10 @@ final class MicrosoftTeamsServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../../config/microsoft-teams.php', 'connectors.microsoft-teams');
 
+        $this->app->singleton(Client::class, static fn ($app): Client => Client::fromSettings(
+            (array) $app['config']->get('connectors.microsoft-teams', []),
+        ));
+        // The deprecated Laravel\MicrosoftTeamsClient name, for apps that type-hinted it.
         $this->app->singleton(MicrosoftTeamsClient::class, static fn ($app): MicrosoftTeamsClient => new MicrosoftTeamsClient(
             (array) $app['config']->get('connectors.microsoft-teams', []),
         ));

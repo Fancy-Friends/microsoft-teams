@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ParticleAcademy\MicrosoftTeams\Laravel;
 
+use ParticleAcademy\MicrosoftTeams\MicrosoftTeamsClient;
 use ParticleAcademy\Connectors\ConnectorResult;
 use ParticleAcademy\Connectors\Transport;
 use PHPUnit\Framework\Assert;
